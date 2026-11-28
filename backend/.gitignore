@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Repository clones and vector databases
+backend/storage/
+
+# IDE
+.vscode/
+
+# Frontend (for later)
+node_modules/
+.next/
+
+# Logs
+*.log
