@@ -15,6 +15,7 @@ from app.schemas.verification import (
 
 from app.retrieval.hybrid_search import HybridRetriever
 from app.schemas.verification import EvidenceValidation
+from app.core.exceptions import raise_if_provider_error
 
 
 VERIFICATION_PROMPT = """
@@ -145,16 +146,21 @@ def verify_finding(
 
     except Exception as exc:
 
+        raise_if_provider_error(exc)
+
+        print(f"[verification] Verification failed: {exc}")
+
         return VerifiedFinding(
             original_finding=finding,
             evidence=evidence,
             decision=VerificationDecision(
                 verdict="uncertain",
                 confidence="low",
-                reason=f"Verification failed: {exc}"
+                reason="Semantic verification failed."
             ),
             verification_attempts=1
         )
+
 def verify_with_recovery(
     finding: AuditFinding,
     validator: EvidenceValidator,
@@ -291,6 +297,8 @@ def verify_with_recovery(
         )
 
     except Exception as exc:
+
+        raise_if_provider_error(exc)
 
         print(f"[verification] Recovery failed: {exc}")
 

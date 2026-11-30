@@ -1,16 +1,20 @@
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic import Field
 
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
-    groq_api_key: str = ""
+    groq_api_key: str = Field(default="", repr=False)
 
     llm_provider: str = "groq"
     llm_model: str = "openai/gpt-oss-20b"
+    llm_fallback_models: str = "openai/gpt-oss-120b"
+    llm_cooldown_seconds: int = 120
+    llm_max_wait_seconds: int = 60
     llm_temperature: float = 0.1
     llm_max_tokens: int = 4096
 

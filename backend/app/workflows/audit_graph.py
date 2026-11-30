@@ -30,7 +30,9 @@ def create_audit_graph(
 
             print(
                 f"\n[{result.agent}] "
-                f"Completed with {len(result.findings)} findings."
+                f"Status: {result.status.upper()} | "
+                f"Findings: {len(result.findings)} | "
+                f"Duration: {result.execution_time:.2f}s"
             )
 
             return {

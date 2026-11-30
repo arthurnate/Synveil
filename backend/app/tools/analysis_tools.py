@@ -25,7 +25,7 @@ def create_analysis_tools(repository_path: Path):
 
     def format_result(result, severity, limit):
 
-        limit = max(1, min(limit, 10))
+        limit = max(1, min(limit, 5))
 
         findings = [
             finding
@@ -62,7 +62,7 @@ def create_analysis_tools(repository_path: Path):
     @tool
     def run_security_scan(
         severity: str = "",
-        limit: int = 20
+        limit: int = 5
     ) -> dict:
         """Run Bandit security analysis and return
         potential vulnerabilities, optionally filtered
@@ -77,7 +77,7 @@ def create_analysis_tools(repository_path: Path):
     @tool
     def run_quality_scan(
         severity: str = "",
-        limit: int = 20
+        limit: int = 5
     ) -> dict:
         """Run Ruff code quality analysis and return
         lint violations, optionally filtered by severity."""

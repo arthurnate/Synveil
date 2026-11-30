@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: #101010;
+  --color-foreground: #f5f5f0;
+  --color-accent: #d9fa53;
+  --color-surface: #191919;
+  --color-muted: #929292;
+  --color-border: #303030;
+
+  --font-sans: var(--font-space);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --background: #101010;
+  --foreground: #f5f5f0;
+  --accent: #d9fa53;
+  --surface: #191919;
+  --border: #303030;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-space), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #d9fa53;
+  color: #101010;
+}
+
+.font-display {
+  font-family: var(--font-display), monospace;
+}
+
+.font-technical {
+  font-family: var(--font-geist-mono), monospace;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #d9fa53;
+}
+
+.scanline-text {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #d9fa53 0px,
+    #d9fa53 3px,
+    transparent 3px,
+    transparent 5px
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  animation: scanline-shift 8s linear infinite;
+}
+
+@keyframes scanline-shift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 5px;
+  }
+}
+
+.grid-background {
+  background-image:
+    linear-gradient(#ffffff06 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101010;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #404040;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.wireframe-rotation {
+  animation: wireframe-spin 45s linear infinite;
+}
+
+@keyframes wireframe-spin {
+  from {
+    transform: rotate(-35deg);
+  }
+  to {
+    transform: rotate(325deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wireframe-rotation,
+  .scanline-text {
+    animation: none;
+  }
+}
+
+.ingestion-scan {
+  animation: ingestion-scan 3s ease-in-out infinite;
+}
+
+@keyframes ingestion-scan {
+  0%, 100% {
+    top: 0%;
+    opacity: 0.3;
+  }
+
+  50% {
+    top: 100%;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingestion-scan {
+    animation: none;
+  }
+}
+
+.react-flow__controls {
+  border: 1px solid #303030 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.react-flow__controls-button {
+  background: #191919 !important;
+  border-bottom: 1px solid #303030 !important;
+  color: #f5f5f0 !important;
+}
+
+.react-flow__controls-button:hover {
+  background: #d9fa53 !important;
+  color: #101010 !important;
+}
+
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+}

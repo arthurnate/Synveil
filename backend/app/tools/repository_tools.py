@@ -25,12 +25,12 @@ def create_repository_tools(
     @tool
     def list_files(
         extension: str = "",
-        limit: int = 100
+        limit: int = 20
     ) -> dict:
         """List indexed repository files, optionally
         filtered by extension such as .py or .md."""
 
-        limit = max(1, min(limit, 50))
+        limit = max(1, min(limit, 25))
 
         extension = extension.strip().lower()
 
@@ -56,10 +56,11 @@ def create_repository_tools(
     def read_file(
         file_path: str,
         start_line: int = 1,
-        end_line: int = 100
+        end_line: int = 40
     ) -> dict:
-        """Read source code from an indexed repository
-        file within an inclusive line range."""
+        """Read up to 40 lines of source code from an
+        indexed file within an inclusive line range.
+        Request additional ranges when necessary."""
 
         file = file_lookup.get(file_path)
 
@@ -77,7 +78,7 @@ def create_repository_tools(
         end_line = min(
             end_line,
             len(lines),
-            start_line + 79
+            start_line + 39
         )
 
         content = "\n".join(
@@ -96,10 +97,11 @@ def create_repository_tools(
     @tool
     def search_code(
         query: str,
-        top_k: int = 5
+        top_k: int = 2
     ) -> list[dict]:
-        """Search repository source code using hybrid
-        semantic and keyword retrieval."""
+        """Search repository code using hybrid retrieval.
+        Returns ranked code previews and source locations.
+        Use read_file to inspect relevant source ranges."""
 
         top_k = max(1, min(top_k, 3))
 
@@ -108,17 +110,26 @@ def create_repository_tools(
             top_k=top_k
         )
 
-        return [
-            {
-                "file_path": result.chunk.file_path,
-                "symbol": result.chunk.symbol_name,
-                "start_line": result.chunk.start_line,
-                "end_line": result.chunk.end_line,
-                "content": result.chunk.content,
-                "score": result.score
-            }
-            for result in results
-        ]
+        matches = []
+
+        for result in results:
+
+            chunk = result.chunk
+            content = chunk.content
+
+            preview = content[:1000]
+
+            matches.append({
+                "file_path": chunk.file_path,
+                "symbol": chunk.symbol_name,
+                "start_line": chunk.start_line,
+                "end_line": chunk.end_line,
+                "preview": preview,
+                "truncated": len(content) > len(preview),
+                "score": round(float(result.score), 4)
+            })
+
+        return matches
 
     @tool
     def get_repository_summary() -> dict:

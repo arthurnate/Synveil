@@ -13,6 +13,8 @@ from app.core.llm import get_llm
 from app.schemas.agent import AgentName, AgentResult
 from app.schemas.finding import AuditResult
 
+from app.core.exceptions import raise_if_provider_error
+
 
 def invoke_with_recovery(
     llm,
@@ -53,6 +55,54 @@ def invoke_with_recovery(
             )
 
 
+def compact_messages(
+    messages: list,
+    max_history_chars: int = 8000
+) -> list:
+
+    initial_messages = messages[:2]
+    history = messages[2:]
+
+    groups = []
+    current_group = []
+
+    for message in history:
+
+        if isinstance(message, ToolMessage):
+
+            current_group.append(message)
+
+        else:
+
+            if current_group:
+                groups.append(current_group)
+
+            current_group = [message]
+
+    if current_group:
+        groups.append(current_group)
+
+    selected = []
+    used_chars = 0
+
+    for group in reversed(groups):
+
+        group_size = sum(
+            len(str(message.content))
+            + len(str(getattr(message, "tool_calls", [])))
+            for message in group
+        )
+
+        if selected and (
+            used_chars + group_size > max_history_chars
+        ):
+            break
+
+        selected = group + selected
+        used_chars += group_size
+
+    return initial_messages + selected
+
 def execute_agent(
     agent_name: AgentName,
     system_prompt: str,
@@ -65,14 +115,31 @@ def execute_agent(
     start = time.perf_counter()
     tool_calls = 0
     evidence = []
+    tool_cache = {}
 
     tool_map = {
         tool.name: tool
         for tool in tools
     }
 
+    investigation_rules = """
+    Investigation efficiency rules:
+
+    - Investigate only the assigned objective.
+    - Prefer targeted searches and narrow source ranges.
+    - Do not repeat identical tool requests.
+    - Static analysis findings are leads, not confirmed defects.
+    - Stop investigating when sufficient evidence exists
+    for up to three meaningful findings.
+    - Do not use every available iteration unnecessarily.
+    - If no further investigation is needed, return a
+    concise summary without calling tools.
+    """
+
     messages = [
-        SystemMessage(content=system_prompt),
+        SystemMessage(
+            content=system_prompt + investigation_rules
+        ),
         HumanMessage(content=task)
     ]
 
@@ -96,7 +163,7 @@ def execute_agent(
 
                 response = invoke_with_recovery(
                     tool_llm,
-                    messages
+                    compact_messages(messages)
                 )
 
             except BadRequestError as exc:
@@ -129,6 +196,40 @@ def execute_agent(
                 name = call["name"]
                 arguments = call["args"]
 
+                cache_key = (
+                    name,
+                    json.dumps(
+                        arguments,
+                        sort_keys=True,
+                        default=str
+                    )
+                )
+
+                if cache_key in tool_cache:
+
+                    print(f"[{agent_name}] Duplicate tool call: {name}")
+
+                    messages.append(
+                        ToolMessage(
+                            content=json.dumps(
+                                {
+                                    "cached": True,
+                                    "message": (
+                                        "Previously retrieved evidence. "
+                                        "Avoid repeating this request."
+                                    ),
+                                    "result": tool_cache[cache_key]
+                                },
+                                ensure_ascii=False,
+                                default=str,
+                                separators=(",", ":")
+                            ),
+                            tool_call_id=call["id"]
+                        )
+                    )
+
+                    continue
+
                 if tool_calls >= max_tool_calls:
 
                     result = {
@@ -153,6 +254,12 @@ def execute_agent(
                     except Exception as exc:
 
                         result = {"error": str(exc)}
+
+                if not (
+                    isinstance(result, dict)
+                    and result.get("error")
+                ):
+                    tool_cache[cache_key] = result
 
                 evidence.append({
                     "tool": name,
@@ -196,7 +303,7 @@ def execute_agent(
                 default=str
             )
 
-            if len(candidate_text) <= 12000:
+            if len(candidate_text) <= 6000:
                 selected_evidence = candidate
 
         evidence_text = json.dumps(
@@ -287,6 +394,8 @@ def execute_agent(
         )
 
     except Exception as exc:
+
+        raise_if_provider_error(exc)
 
         return AgentResult(
             agent=agent_name,

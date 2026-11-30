@@ -5,13 +5,15 @@ from typing import Annotated, TypedDict
 from app.schemas.finding import AuditFinding
 from app.schemas.agent import AgentResult
 from app.schemas.verification import VerifiedFinding
-
+from app.schemas.api import AuditMode
 
 class AuditState(TypedDict):
 
     repository_id: str
 
     objective: str
+
+    audit_mode: AuditMode
 
     repository_summary: dict
 

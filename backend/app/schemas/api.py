@@ -22,8 +22,17 @@ class RepositoryResponse(BaseModel):
     indexing_time: float
     status: str
 
+AuditMode = Literal[
+    "comprehensive",
+    "security",
+    "architecture",
+    "code_quality",
+    "custom"
+]
+
 class AuditRequest(BaseModel):
     repository_id: str
+    audit_mode: AuditMode = "custom"
 
     objective: str = Field(
         default=(
@@ -39,6 +48,7 @@ class AuditResponse(BaseModel):
     audit_id: str
     repository_id: str
     objective: str
+    audit_mode: AuditMode = "custom"
 
     status: Literal[
         "pending",

@@ -8,6 +8,8 @@ from app.schemas.api import AuditRequest, AuditResponse
 from app.services.repository_service import get_repository
 from app.workflows.audit_graph import create_audit_graph
 from app.services.event_service import emit_event
+from app.core.exceptions import LLMProviderError
+from app.core.llm import token_tracker
 
 
 audits: dict[str, AuditResponse] = {}
@@ -34,6 +36,7 @@ def create_audit(request: AuditRequest) -> AuditResponse:
             audit_id=str(uuid4()),
             repository_id=request.repository_id,
             objective=request.objective,
+            audit_mode=request.audit_mode,
             status="pending",
             created_at=datetime.now(timezone.utc)
         )
@@ -67,6 +70,8 @@ def update_audit(audit_id: str, **updates):
 def execute_audit(audit_id: str):
 
     start = time.perf_counter()
+    token_tracker.reset()
+    result = {}
 
     update_audit(audit_id, status="running")
 
@@ -115,7 +120,8 @@ def execute_audit(audit_id: str):
             "verification_summary": {},
             "iteration": 0,
             "max_iterations": 3,
-            "status": "running"
+            "status": "running",
+            "audit_mode": audit.audit_mode,
         }
 
         result = initial_state
@@ -213,10 +219,31 @@ def execute_audit(audit_id: str):
 
         print(f"[audit] Execution failed: {exc}")
 
+        message = (
+            str(exc)
+            if isinstance(exc, LLMProviderError)
+            else "Audit execution failed."
+        )
+
         update_audit(
             audit_id,
             status="error",
-            error="Audit execution failed.",
+            error=message,
+            completed_agents=result.get(
+                "completed_agents", []
+            ),
+            findings=result.get(
+                "findings", []
+            ),
+            verified_findings=result.get(
+                "verified_findings", []
+            ),
+            final_findings=result.get(
+                "final_findings", []
+            ),
+            verification_summary=result.get(
+                "verification_summary", {}
+            ),
             execution_time=round(
                 time.perf_counter() - start, 2
             ),
@@ -226,5 +253,29 @@ def execute_audit(audit_id: str):
         emit_event(
             audit_id,
             "audit_failed",
-            {"message": "Audit execution failed."}
+            {"message": message}
         )
+
+    finally:
+
+        usage = token_tracker.snapshot()
+
+        print("\n" + "=" * 45)
+        print("AUDIT TOKEN USAGE")
+        print("=" * 45)
+
+        for key, value in usage.items():
+            print(f"{key}: {value:,}")
+
+        print("=" * 45)
+        print("\nPER-MODEL TOKEN USAGE")
+        print("=" * 45)
+
+        for model, stats in token_tracker.model_snapshot().items():
+
+            print(f"\nModel: {model}")
+
+            for key, value in stats.items():
+                print(f"  {key}: {value:,}")
+
+        print("=" * 45)
