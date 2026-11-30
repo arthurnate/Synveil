@@ -14,7 +14,7 @@ import {
 import "@xyflow/react/dist/style.css";
 
 import AgentNode, { type AgentFlowNode } from "./AgentNode";
-import { deriveAuditState } from "@/lib/audit-state";
+import { deriveAuditState } from "@/lib/audit_state";
 import type { AuditEvent, AgentName } from "@/types/api";
 
 const nodeTypes = {

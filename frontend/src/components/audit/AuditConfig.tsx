@@ -168,7 +168,7 @@ export default function AuditConfig({
           onClick={() =>
             void onStart(objective.trim(), selected)
           }
-          className="group flex cursor-pointer items-center gap-4 bg-accent px-6 py-4 font-bold text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 rounded-lg"
+          className="group flex cursor-pointer items-center gap-4 bg-accent px-6 py-4 font-bold text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 rounded"
         >
           {busy ? "Audit running" : "Initiate audit"}
 

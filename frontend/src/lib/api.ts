@@ -2,6 +2,8 @@ import type {
   Repository,
   Audit,
   AuditMode,
+  ChatRequest,
+  ChatResponse,
 } from "@/types/api";
 
 
@@ -68,4 +70,14 @@ export const api = {
 
   getAuditEventsUrl: (auditId: string) =>
     `${API_URL}/audits/${encodeURIComponent(auditId)}/events`,
+
+  chat: (
+  request: ChatRequest,
+  signal?: AbortSignal
+) =>
+  apiRequest<ChatResponse>("/chat", {
+    method: "POST",
+    body: JSON.stringify(request),
+    signal,
+  }),
 };

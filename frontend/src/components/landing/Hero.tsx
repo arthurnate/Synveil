@@ -122,7 +122,7 @@ useGSAP(() => {
 
               <button
                 type="submit"
-                className="flex cursor-pointer items-center justify-center gap-3 bg-accent px-6 py-4 font-bold text-black transition-colors hover:bg-white rounded-md"
+                className="flex cursor-pointer items-center justify-center gap-3 bg-accent px-6 py-4 font-bold text-black transition-colors hover:bg-white rounded"
               >
                 Analyze
                 <ArrowUpRight

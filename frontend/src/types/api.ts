@@ -108,3 +108,36 @@ export interface AuditEvent {
   data: Record<string, unknown>;
 }
 
+export type ChatRole = "user" | "assistant";
+
+export interface ChatMessage {
+  role: ChatRole;
+  content: string;
+}
+
+export interface ChatRequest {
+  repository_id: string;
+  question: string;
+  history: ChatMessage[];
+}
+
+export interface ChatSource {
+  file_path: string;
+  start_line: number;
+  end_line: number;
+  symbol_name: string | null;
+  content: string;
+  score: number;
+}
+
+export interface ChatResponse {
+  answer: string;
+  sources: ChatSource[];
+  execution_time: number;
+}
+
+export interface ChatDisplayMessage extends ChatMessage {
+  id: string;
+  sources?: ChatSource[];
+  execution_time?: number;
+}

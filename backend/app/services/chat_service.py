@@ -21,7 +21,7 @@ from groq import BadRequestError
 
 
 CHAT_PROMPT = """
-You are RepoLens AI, a repository intelligence assistant.
+You are Synveil, a repository intelligence assistant.
 
 Answer questions using the supplied repository source code.
 

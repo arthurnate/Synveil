@@ -11,7 +11,7 @@ import RepositoryOverview from "@/app/workspace/RepositoryOverview";
 
 import { api } from "@/lib/api";
 import type { Repository } from "@/types/api";
-import AuditWorkspace from "@/components/workspace/AuditWorkspace"
+import RepositoryWorkspace from "@/components/workspace/RepositoryWorkspace";
 
 // Prevent duplicate ingestion requests during React Strict Mode.
 const pendingRequests = new Map<string, Promise<Repository>>();
@@ -105,15 +105,15 @@ function WorkspaceContent() {
       )}
 
       {!loading && repository && (
-          <>
-            <RepositoryOverview repository={repository} />
+        <>
+          <RepositoryOverview repository={repository} />
 
-            <AuditWorkspace
-              key={repository.repository_id}
-              repository={repository}
-            />
-          </>
-        )}
+          <RepositoryWorkspace
+            key={repository.repository_id}
+            repository={repository}
+          />
+        </>
+      )}
     </main>
   );
 }

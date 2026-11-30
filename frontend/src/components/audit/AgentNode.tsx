@@ -17,7 +17,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import type { NodeStatus } from "@/lib/audit-state";
+import type { NodeStatus } from "@/lib/audit_state";
 
 export type AgentNodeData = {
   label: string;

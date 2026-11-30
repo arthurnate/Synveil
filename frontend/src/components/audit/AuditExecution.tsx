@@ -2,7 +2,7 @@
 
 import AgentGraph from "./AgentGraph";
 import AuditTimeline from "./AuditTimeline";
-import { deriveAuditState } from "@/lib/audit-state";
+import { deriveAuditState } from "@/lib/audit_state";
 
 import type { AuditEvent } from "@/types/api";
 
