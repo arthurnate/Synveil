@@ -1,0 +1,122 @@
+[
+  {
+    "id": "R01",
+    "category": "security",
+    "query": "How does Bottle validate signed cookies?",
+    "expected_symbols": ["BaseRequest.get_cookie"]
+  },
+  {
+    "id": "R02",
+    "category": "security",
+    "query": "How are signed cookies created?",
+    "expected_symbols": ["BaseResponse.set_cookie"]
+  },
+  {
+    "id": "R03",
+    "category": "identifier",
+    "query": "_wsgi_recode",
+    "expected_symbols": ["_wsgi_recode"]
+  },
+  {
+    "id": "R04",
+    "category": "implementation",
+    "query": "How does Bottle match incoming requests to registered routes?",
+    "expected_symbols": ["Router.match"]
+  },
+  {
+    "id": "R05",
+    "category": "implementation",
+    "query": "How are routing rules added to the router?",
+    "expected_symbols": ["Router.add"]
+  },
+  {
+    "id": "R06",
+    "category": "implementation",
+    "query": "How does Bottle register a route using a decorator?",
+    "expected_symbols": ["Bottle.route"]
+  },
+  {
+    "id": "R07",
+    "category": "execution",
+    "query": "How does Bottle process an incoming WSGI request?",
+    "expected_symbols": ["Bottle.wsgi", "Bottle._handle"]
+  },
+  {
+    "id": "R08",
+    "category": "execution",
+    "query": "How are application exceptions handled during request processing?",
+    "expected_symbols": ["Bottle._handle", "Bottle.wsgi"]
+  },
+  {
+    "id": "R09",
+    "category": "implementation",
+    "query": "How does Bottle parse JSON request bodies?",
+    "expected_symbols": ["BaseRequest.json"]
+  },
+  {
+    "id": "R10",
+    "category": "implementation",
+    "query": "How are URL query parameters parsed?",
+    "expected_symbols": ["BaseRequest.query"]
+  },
+  {
+    "id": "R11",
+    "category": "implementation",
+    "query": "How does Bottle access HTTP request headers?",
+    "expected_symbols": ["BaseRequest.headers", "BaseRequest.get_header"]
+  },
+  {
+    "id": "R12",
+    "category": "security",
+    "query": "How does Bottle serve static files and prevent directory traversal?",
+    "expected_symbols": ["static_file"]
+  },
+  {
+    "id": "R13",
+    "category": "architecture",
+    "query": "How are plugins installed into a Bottle application?",
+    "expected_symbols": ["Bottle.install"]
+  },
+  {
+    "id": "R14",
+    "category": "architecture",
+    "query": "How does Bottle apply plugins to route callbacks?",
+    "expected_symbols": ["Route._make_callback"]
+  },
+  {
+    "id": "R15",
+    "category": "implementation",
+    "query": "How does Bottle generate HTTP redirect responses?",
+    "expected_symbols": ["redirect"]
+  },
+  {
+    "id": "R16",
+    "category": "implementation",
+    "query": "How does Bottle abort a request with an HTTP error?",
+    "expected_symbols": ["abort"]
+  },
+  {
+    "id": "R17",
+    "category": "identifier",
+    "query": "BaseResponse.set_header",
+    "expected_symbols": ["BaseResponse.set_header"]
+  },
+  {
+    "id": "R18",
+    "category": "identifier",
+    "query": "Router.build",
+    "expected_symbols": ["Router.build"]
+  },
+  {
+    "id": "R19",
+    "category": "implementation",
+    "query": "How does Bottle render a SimpleTemplate template?",
+    "expected_symbols": ["SimpleTemplate.render"]
+  },
+  {
+    "id": "R20",
+    "category": "architecture",
+    "query": "How does Bottle start its HTTP server?",
+    "expected_symbols": ["run"]
+  }
+]

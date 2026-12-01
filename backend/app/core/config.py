@@ -42,5 +42,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    retrieval_strategy: str = "semantic"
+    semantic_weight: float = 0.9
+    keyword_weight: float = 0.1
 
 settings = Settings()

@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "id": "S01",
+      "category": "security",
+      "file_path": "security.py",
+      "symbol": "find_user",
+      "description": "SQL injection through interpolated user input"
+    },
+    {
+      "id": "S02",
+      "category": "security",
+      "file_path": "security.py",
+      "symbol": "hash_password",
+      "description": "Insecure MD5 password hashing"
+    },
+    {
+      "id": "Q01",
+      "category": "code_quality",
+      "file_path": "quality.py",
+      "symbol": "add_item",
+      "description": "Mutable default argument causing shared state"
+    },
+    {
+      "id": "Q02",
+      "category": "code_quality",
+      "file_path": "quality.py",
+      "symbol": "calculate_average",
+      "description": "Division by zero for empty input"
+    },
+    {
+      "id": "Q03",
+      "category": "code_quality",
+      "file_path": "quality.py",
+      "symbol": "parse_number",
+      "description": "Bare except silently suppresses exceptions"
+    }
+  ],
+  "design_concerns": [
+    {
+      "id": "A01",
+      "category": "architecture",
+      "file_path": "architecture.py",
+      "symbol": "OrderService.process_order",
+      "description": "Coupling of business logic, persistence and notifications"
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "N01",
+      "file_path": "safe_patterns.py",
+      "symbol": "generate_cache_key",
+      "description": "SHA1 used for non-security cache identification"
+    },
+    {
+      "id": "N02",
+      "file_path": "safe_patterns.py",
+      "symbol": "find_user_safely",
+      "description": "Parameterized SQL query"
+    },
+    {
+      "id": "N03",
+      "file_path": "safe_patterns.py",
+      "symbol": "append_item",
+      "description": "Safe initialization of mutable arguments"
+    },
+    {
+      "id": "N04",
+      "file_path": "safe_patterns.py",
+      "symbol": "calculate_average_safely",
+      "description": "Empty input handled explicitly"
+    }
+  ]
+}

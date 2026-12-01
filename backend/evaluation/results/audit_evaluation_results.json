@@ -1,0 +1,423 @@
+{
+  "timestamp": "2026-12-01T07:47:03.756107+00:00",
+  "repository": "https://github.com/arthurnate/synveil-audit-fixture",
+  "commit_hash": "d16d3a348c73e25779394e5f54db328e2a3b76b9",
+  "configured_primary_model": "openai/gpt-oss-20b",
+  "retrieval_strategy": "semantic",
+  "ground_truth": {
+    "issues": [
+      {
+        "id": "S01",
+        "category": "security",
+        "file_path": "security.py",
+        "symbol": "find_user",
+        "description": "SQL injection through interpolated user input"
+      },
+      {
+        "id": "S02",
+        "category": "security",
+        "file_path": "security.py",
+        "symbol": "hash_password",
+        "description": "Insecure MD5 password hashing"
+      },
+      {
+        "id": "Q01",
+        "category": "code_quality",
+        "file_path": "quality.py",
+        "symbol": "add_item",
+        "description": "Mutable default argument causing shared state"
+      },
+      {
+        "id": "Q02",
+        "category": "code_quality",
+        "file_path": "quality.py",
+        "symbol": "calculate_average",
+        "description": "Division by zero for empty input"
+      },
+      {
+        "id": "Q03",
+        "category": "code_quality",
+        "file_path": "quality.py",
+        "symbol": "parse_number",
+        "description": "Bare except silently suppresses exceptions"
+      }
+    ],
+    "design_concerns": [
+      {
+        "id": "A01",
+        "category": "architecture",
+        "file_path": "architecture.py",
+        "symbol": "OrderService.process_order",
+        "description": "Coupling of business logic, persistence and notifications"
+      }
+    ],
+    "negative_controls": [
+      {
+        "id": "N01",
+        "file_path": "safe_patterns.py",
+        "symbol": "generate_cache_key",
+        "description": "SHA1 used for non-security cache identification"
+      },
+      {
+        "id": "N02",
+        "file_path": "safe_patterns.py",
+        "symbol": "find_user_safely",
+        "description": "Parameterized SQL query"
+      },
+      {
+        "id": "N03",
+        "file_path": "safe_patterns.py",
+        "symbol": "append_item",
+        "description": "Safe initialization of mutable arguments"
+      },
+      {
+        "id": "N04",
+        "file_path": "safe_patterns.py",
+        "symbol": "calculate_average_safely",
+        "description": "Empty input handled explicitly"
+      }
+    ]
+  },
+  "metrics": {
+    "status": "completed",
+    "execution_time_seconds": 28.08,
+    "completed_agents": [
+      "architecture",
+      "security",
+      "code_quality"
+    ],
+    "raw_findings": 6,
+    "confirmed": 5,
+    "rejected": 1,
+    "uncertain": 0,
+    "corrected": 0,
+    "verification_attempts": 6,
+    "token_usage": {
+      "llm_calls": 20,
+      "input_tokens": 15927,
+      "output_tokens": 3296,
+      "total_tokens": 19223,
+      "untracked_calls": 0
+    },
+    "per_model_usage": {
+      "openai/gpt-oss-20b": {
+        "llm_calls": 12,
+        "input_tokens": 9376,
+        "output_tokens": 1621,
+        "total_tokens": 10997,
+        "untracked_calls": 0
+      },
+      "openai/gpt-oss-120b": {
+        "llm_calls": 8,
+        "input_tokens": 6551,
+        "output_tokens": 1675,
+        "total_tokens": 8226,
+        "untracked_calls": 0
+      }
+    }
+  },
+  "audit": {
+    "audit_id": "4f6bafd9-235e-4173-8d7b-1a0e0bc3a5b1",
+    "repository_id": "arthurnate/synveil-audit-fixture:d16d3a348c73e25779394e5f54db328e2a3b76b9:BAAI/bge-small-en-v1.5:fastembed-v2",
+    "objective": "Perform a comprehensive repository audit. Identify security vulnerabilities, architectural concerns and code quality defects. Prioritize concrete, actionable findings supported by source evidence.",
+    "audit_mode": "comprehensive",
+    "status": "completed",
+    "created_at": "2026-12-01T07:46:35.671591Z",
+    "completed_at": "2026-12-01T07:47:03.756107Z",
+    "execution_time": 28.08,
+    "completed_agents": [
+      "architecture",
+      "security",
+      "code_quality"
+    ],
+    "findings": [
+      {
+        "title": "Weak MD5 hash usage",
+        "category": "security",
+        "severity": "high",
+        "file_path": "security.py",
+        "line_number": 14,
+        "description": "MD5 is used for password hashing, which is cryptographically broken and unsuitable for security.",
+        "recommendation": "Replace MD5 with a strong password\u2011hashing algorithm such as bcrypt, Argon2, or PBKDF2."
+      },
+      {
+        "title": "Weak SHA1 hash usage",
+        "category": "security",
+        "severity": "high",
+        "file_path": "safe_patterns.py",
+        "line_number": 6,
+        "description": "SHA1 is used in a security\u2011related context, which is considered weak and vulnerable to collisions.",
+        "recommendation": "Use SHA\u2011256 or a dedicated password\u2011hashing function instead of SHA1."
+      },
+      {
+        "title": "SQL injection via string interpolation",
+        "category": "security",
+        "severity": "high",
+        "file_path": "security.py",
+        "line_number": 8,
+        "description": "User\u2011provided username is interpolated directly into an SQL query, allowing injection attacks.",
+        "recommendation": "Switch to parameterised queries (e.g., use placeholders and pass parameters) as shown in safe_patterns.py."
+      },
+      {
+        "title": "Mutable default argument",
+        "category": "code_quality",
+        "severity": "medium",
+        "file_path": "quality.py",
+        "line_number": 1,
+        "description": "Function uses a mutable data structure as a default argument, which can lead to unexpected shared state across calls.",
+        "recommendation": "Replace the mutable default with None and initialize the structure inside the function."
+      },
+      {
+        "title": "Bare except clause",
+        "category": "code_quality",
+        "severity": "low",
+        "file_path": "quality.py",
+        "line_number": 13,
+        "description": "A bare `except` catches all exceptions, obscuring errors and making debugging harder.",
+        "recommendation": "Specify the exception types to catch or re\u2011raise unexpected exceptions."
+      },
+      {
+        "title": "Missing newline at EOF",
+        "category": "code_quality",
+        "severity": "low",
+        "file_path": "architecture.py",
+        "line_number": 20,
+        "description": "File does not end with a newline, which violates PEP\u202f8 and can cause version\u2011control diffs to appear noisy.",
+        "recommendation": "Add a trailing newline at the end of the file."
+      }
+    ],
+    "verified_findings": [
+      {
+        "original_finding": {
+          "title": "Weak MD5 hash usage",
+          "category": "security",
+          "severity": "high",
+          "file_path": "security.py",
+          "line_number": 14,
+          "description": "MD5 is used for password hashing, which is cryptographically broken and unsuitable for security.",
+          "recommendation": "Replace MD5 with a strong password\u2011hashing algorithm such as bcrypt, Argon2, or PBKDF2."
+        },
+        "evidence": {
+          "valid": true,
+          "file_exists": true,
+          "line_valid": true,
+          "reason": "Referenced source location exists.",
+          "source_excerpt": "1: import sqlite3\n2: import hashlib\n3: \n4: \n5: def find_user(username):\n6:     conn = sqlite3.connect(\"users.db\")\n7: \n8:     query = f\"SELECT * FROM users WHERE name = '{username}'\"\n9: \n10:     return conn.execute(query).fetchall()\n11: \n12: \n13: def hash_password(password):\n14:     return hashlib.md5(password.encode()).hexdigest()",
+          "start_line": 1,
+          "end_line": 14
+        },
+        "decision": {
+          "verdict": "confirmed",
+          "confidence": "high",
+          "reason": "The source code excerpt shows that the function `hash_password` uses `hashlib.md5` to hash passwords, which is a known weak cryptographic hash function unsuitable for password storage. This directly supports the finding\u2019s description and recommendation. No evidence contradicts the claim, and the severity level of high is justified given the security implications.",
+          "corrected_finding": null
+        },
+        "verification_attempts": 1,
+        "additional_evidence": []
+      },
+      {
+        "original_finding": {
+          "title": "Weak SHA1 hash usage",
+          "category": "security",
+          "severity": "high",
+          "file_path": "safe_patterns.py",
+          "line_number": 6,
+          "description": "SHA1 is used in a security\u2011related context, which is considered weak and vulnerable to collisions.",
+          "recommendation": "Use SHA\u2011256 or a dedicated password\u2011hashing function instead of SHA1."
+        },
+        "evidence": {
+          "valid": true,
+          "file_exists": true,
+          "line_valid": true,
+          "reason": "Referenced source location exists.",
+          "source_excerpt": "1: import hashlib\n2: import sqlite3\n3: \n4: \n5: def generate_cache_key(content):\n6:     return hashlib.sha1(content.encode()).hexdigest()\n7: \n8: \n9: def find_user_safely(username):\n10:     with sqlite3.connect(\"users.db\") as conn:\n11:         return conn.execute(\n12:             \"SELECT * FROM users WHERE name = ?\",\n13:             (username,)\n14:         ).fetchall()\n15: \n16: \n17: def append_item(item, items=None):\n18:     if items is None:\n19:         items = []\n20: \n21:     items.append(item)",
+          "start_line": 1,
+          "end_line": 21
+        },
+        "decision": {
+          "verdict": "rejected",
+          "confidence": "high",
+          "reason": "The SHA1 usage is limited to generating a cache key, not for authentication, password storage, or integrity verification. In this context the weakness of SHA1 does not constitute a security vulnerability, so the finding overstates the risk.",
+          "corrected_finding": null
+        },
+        "verification_attempts": 1,
+        "additional_evidence": []
+      },
+      {
+        "original_finding": {
+          "title": "SQL injection via string interpolation",
+          "category": "security",
+          "severity": "high",
+          "file_path": "security.py",
+          "line_number": 8,
+          "description": "User\u2011provided username is interpolated directly into an SQL query, allowing injection attacks.",
+          "recommendation": "Switch to parameterised queries (e.g., use placeholders and pass parameters) as shown in safe_patterns.py."
+        },
+        "evidence": {
+          "valid": true,
+          "file_exists": true,
+          "line_valid": true,
+          "reason": "Referenced source location exists.",
+          "source_excerpt": "1: import sqlite3\n2: import hashlib\n3: \n4: \n5: def find_user(username):\n6:     conn = sqlite3.connect(\"users.db\")\n7: \n8:     query = f\"SELECT * FROM users WHERE name = '{username}'\"\n9: \n10:     return conn.execute(query).fetchall()\n11: \n12: \n13: def hash_password(password):\n14:     return hashlib.md5(password.encode()).hexdigest()",
+          "start_line": 1,
+          "end_line": 14
+        },
+        "decision": {
+          "verdict": "confirmed",
+          "confidence": "high",
+          "reason": "The source excerpt shows that the function `find_user` builds an SQL query using an f\u2011string with the user\u2011supplied `username` directly embedded, which enables SQL injection. This matches the finding's description. No evidence contradicts the claim, and the severity rating is appropriate for a potential injection vulnerability.",
+          "corrected_finding": null
+        },
+        "verification_attempts": 1,
+        "additional_evidence": []
+      },
+      {
+        "original_finding": {
+          "title": "Mutable default argument",
+          "category": "code_quality",
+          "severity": "medium",
+          "file_path": "quality.py",
+          "line_number": 1,
+          "description": "Function uses a mutable data structure as a default argument, which can lead to unexpected shared state across calls.",
+          "recommendation": "Replace the mutable default with None and initialize the structure inside the function."
+        },
+        "evidence": {
+          "valid": true,
+          "file_exists": true,
+          "line_valid": true,
+          "reason": "Referenced source location exists.",
+          "source_excerpt": "1: def add_item(item, items=[]):\n2:     items.append(item)\n3:     return items\n4: \n5: \n6: def calculate_average(values):\n7:     return sum(values) / len(values)\n8: \n9: \n10: def parse_number(value):\n11:     try:\n12:         return int(value)\n13:     except:\n14:         pass",
+          "start_line": 1,
+          "end_line": 14
+        },
+        "decision": {
+          "verdict": "confirmed",
+          "confidence": "high",
+          "reason": "The source excerpt shows a function `add_item(item, items=[])` that uses a list as a default argument, which creates shared mutable state across calls. This matches the finding's description.",
+          "corrected_finding": null
+        },
+        "verification_attempts": 1,
+        "additional_evidence": []
+      },
+      {
+        "original_finding": {
+          "title": "Bare except clause",
+          "category": "code_quality",
+          "severity": "low",
+          "file_path": "quality.py",
+          "line_number": 13,
+          "description": "A bare `except` catches all exceptions, obscuring errors and making debugging harder.",
+          "recommendation": "Specify the exception types to catch or re\u2011raise unexpected exceptions."
+        },
+        "evidence": {
+          "valid": true,
+          "file_exists": true,
+          "line_valid": true,
+          "reason": "Referenced source location exists.",
+          "source_excerpt": "1: def add_item(item, items=[]):\n2:     items.append(item)\n3:     return items\n4: \n5: \n6: def calculate_average(values):\n7:     return sum(values) / len(values)\n8: \n9: \n10: def parse_number(value):\n11:     try:\n12:         return int(value)\n13:     except:\n14:         pass",
+          "start_line": 1,
+          "end_line": 14
+        },
+        "decision": {
+          "verdict": "confirmed",
+          "confidence": "high",
+          "reason": "The source excerpt shows a bare except clause at line 13 in quality.py, which matches the finding description. No evidence contradicts the claim, and the issue is a legitimate code quality concern.",
+          "corrected_finding": null
+        },
+        "verification_attempts": 1,
+        "additional_evidence": []
+      },
+      {
+        "original_finding": {
+          "title": "Missing newline at EOF",
+          "category": "code_quality",
+          "severity": "low",
+          "file_path": "architecture.py",
+          "line_number": 20,
+          "description": "File does not end with a newline, which violates PEP\u202f8 and can cause version\u2011control diffs to appear noisy.",
+          "recommendation": "Add a trailing newline at the end of the file."
+        },
+        "evidence": {
+          "valid": true,
+          "file_exists": true,
+          "line_valid": true,
+          "reason": "Referenced source location exists.",
+          "source_excerpt": "5:         total = sum(\n6:             item[\"price\"] * item[\"quantity\"]\n7:             for item in order[\"items\"]\n8:         )\n9: \n10:         database.execute(\n11:             \"INSERT INTO orders (total) VALUES (?)\",\n12:             (total,)\n13:         )\n14: \n15:         email_client.send(\n16:             order[\"email\"],\n17:             f\"Order total: {total}\"\n18:         )\n19: \n20:         return total",
+          "start_line": 5,
+          "end_line": 20
+        },
+        "decision": {
+          "verdict": "confirmed",
+          "confidence": "high",
+          "reason": "The provided source excerpt ends at line 20 with code and no trailing newline character, matching the finding that the file does not end with a newline. This is a valid PEP\u202f8 code\u2011quality issue.",
+          "corrected_finding": null
+        },
+        "verification_attempts": 1,
+        "additional_evidence": []
+      }
+    ],
+    "final_findings": [
+      {
+        "title": "Weak MD5 hash usage",
+        "category": "security",
+        "severity": "high",
+        "file_path": "security.py",
+        "line_number": 14,
+        "description": "MD5 is used for password hashing, which is cryptographically broken and unsuitable for security.",
+        "recommendation": "Replace MD5 with a strong password\u2011hashing algorithm such as bcrypt, Argon2, or PBKDF2."
+      },
+      {
+        "title": "SQL injection via string interpolation",
+        "category": "security",
+        "severity": "high",
+        "file_path": "security.py",
+        "line_number": 8,
+        "description": "User\u2011provided username is interpolated directly into an SQL query, allowing injection attacks.",
+        "recommendation": "Switch to parameterised queries (e.g., use placeholders and pass parameters) as shown in safe_patterns.py."
+      },
+      {
+        "title": "Mutable default argument",
+        "category": "code_quality",
+        "severity": "medium",
+        "file_path": "quality.py",
+        "line_number": 1,
+        "description": "Function uses a mutable data structure as a default argument, which can lead to unexpected shared state across calls.",
+        "recommendation": "Replace the mutable default with None and initialize the structure inside the function."
+      },
+      {
+        "title": "Bare except clause",
+        "category": "code_quality",
+        "severity": "low",
+        "file_path": "quality.py",
+        "line_number": 13,
+        "description": "A bare `except` catches all exceptions, obscuring errors and making debugging harder.",
+        "recommendation": "Specify the exception types to catch or re\u2011raise unexpected exceptions."
+      },
+      {
+        "title": "Missing newline at EOF",
+        "category": "code_quality",
+        "severity": "low",
+        "file_path": "architecture.py",
+        "line_number": 20,
+        "description": "File does not end with a newline, which violates PEP\u202f8 and can cause version\u2011control diffs to appear noisy.",
+        "recommendation": "Add a trailing newline at the end of the file."
+      }
+    ],
+    "verification_summary": {
+      "total": 6,
+      "confirmed": 5,
+      "rejected": 1,
+      "uncertain": 0,
+      "corrected": 0,
+      "execution_time": 8.256326999995508
+    },
+    "error": null
+  },
+  "manual_review": {
+    "raw_detection_recall": 0.8,
+    "verified_recall": 0.8,
+    "confirmed_precision": 1.0,
+    "false_positive_rejection_rate": 1.0,
+    "notes": "Four of five seeded defects detected and retained. Additional missing EOF newline independently validated. Non-security SHA1 finding correctly rejected. Division by zero and architectural coupling missed."
+  }
+}

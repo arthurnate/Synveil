@@ -31,7 +31,10 @@ class HybridRetriever:
     def search(
         self,
         query: str,
-        top_k: int | None = None
+        top_k: int | None = None,
+        semantic_weight: float | None = None,
+        keyword_weight: float | None = None,
+        strategy: str | None = None
     ) -> list[SearchResult]:
 
         if not query.strip():
@@ -42,6 +45,42 @@ class HybridRetriever:
 
         if top_k <= 0:
             return []
+
+        strategy = (
+            strategy
+            if strategy is not None
+            else settings.retrieval_strategy
+        )
+
+        if strategy == "semantic":
+            return self.vector_store.search(
+                query,
+                top_k=top_k
+            )
+
+        if strategy == "keyword":
+            return self.keyword_search.search(
+                query,
+                top_k=top_k
+            )
+
+        if strategy != "hybrid":
+            raise ValueError(
+                f"Unsupported retrieval strategy: {strategy}"
+            )
+
+        if semantic_weight is None:
+            semantic_weight = settings.semantic_weight
+
+        if keyword_weight is None:
+            keyword_weight = settings.keyword_weight
+
+        if (
+            semantic_weight < 0
+            or keyword_weight < 0
+            or semantic_weight + keyword_weight <= 0
+        ):
+            raise ValueError("Invalid retrieval weights.")
 
         candidate_k = max(
             top_k,
@@ -69,7 +108,7 @@ class HybridRetriever:
 
             combined[chunk_id] = SearchResult(
                 chunk=result.chunk,
-                score=1 / (settings.rrf_k + rank),
+                score=semantic_weight / (settings.rrf_k + rank),
                 semantic_rank=rank
             )
 
@@ -81,7 +120,7 @@ class HybridRetriever:
             chunk_id = result.chunk.chunk_id
 
             contribution = (
-                1 / (settings.rrf_k + rank)
+                keyword_weight / (settings.rrf_k + rank)
             )
 
             if chunk_id in combined:

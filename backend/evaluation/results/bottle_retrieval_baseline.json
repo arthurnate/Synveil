@@ -1,0 +1,3420 @@
+{
+  "timestamp": "2026-12-01T06:41:37.650237+00:00",
+  "repository": "https://github.com/bottlepy/bottle",
+  "commit_hash": "4bf4816ab20852a333c72a535b8b8579b4043522",
+  "total_chunks": 1038,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "candidate_k": 20,
+  "rrf_k": 60,
+  "top_k": 5,
+  "strategies": {
+    "semantic": {
+      "metrics": {
+        "queries": 20,
+        "hit_rate_at_1": 0.7,
+        "hit_rate_at_3": 0.9,
+        "hit_rate_at_5": 0.95,
+        "mrr_at_5": 0.7933,
+        "average_latency_ms": 9.65,
+        "p95_latency_ms": 11.352
+      },
+      "records": [
+        {
+          "id": "R01",
+          "category": "security",
+          "query": "How does Bottle validate signed cookies?",
+          "expected_symbols": [
+            "BaseRequest.get_cookie"
+          ],
+          "first_relevant_rank": 5,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.2,
+          "latency_ms": 9.433799990802072,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.testValid",
+              "start_line": 29,
+              "end_line": 34,
+              "score": 0.8019402027130127
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.set_cookie",
+              "start_line": 1761,
+              "end_line": 1840,
+              "score": 0.7999668121337891
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.cookies",
+              "start_line": 1164,
+              "end_line": 1170,
+              "score": 0.7888668775558472
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.testWrongKey",
+              "start_line": 36,
+              "end_line": 41,
+              "score": 0.781754732131958
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.get_cookie",
+              "start_line": 1172,
+              "end_line": 1188,
+              "score": 0.7748998999595642
+            }
+          ]
+        },
+        {
+          "id": "R02",
+          "category": "security",
+          "query": "How are signed cookies created?",
+          "expected_symbols": [
+            "BaseResponse.set_cookie"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.237400004873052,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.set_cookie",
+              "start_line": 1761,
+              "end_line": 1840,
+              "score": 0.7360228300094604
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.get_cookie",
+              "start_line": 1172,
+              "end_line": 1188,
+              "score": 0.7185605764389038
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.cookies",
+              "start_line": 1164,
+              "end_line": 1170,
+              "score": 0.7058907747268677
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.testWrongKey",
+              "start_line": 36,
+              "end_line": 41,
+              "score": 0.7058632373809814
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.testValid",
+              "start_line": 29,
+              "end_line": 34,
+              "score": 0.6975889205932617
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "category": "identifier",
+          "query": "_wsgi_recode",
+          "expected_symbols": [
+            "_wsgi_recode"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.450100002344698,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "_wsgi_recode",
+              "start_line": 106,
+              "end_line": 110,
+              "score": 0.8008108139038086
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "WSGIHeaderDict.__getitem__",
+              "start_line": 2218,
+              "end_line": 2219,
+              "score": 0.7655129432678223
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._mount_wsgi",
+              "start_line": 675,
+              "end_line": 709,
+              "score": 0.7304316759109497
+            },
+            {
+              "rank": 4,
+              "file_path": "test/tools.py",
+              "symbol": "wsgistr",
+              "start_line": 78,
+              "end_line": 79,
+              "score": 0.7278810739517212
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestWsgi",
+              "start_line": 7,
+              "end_line": 9,
+              "score": 0.7276008725166321
+            }
+          ]
+        },
+        {
+          "id": "R04",
+          "category": "implementation",
+          "query": "How does Bottle match incoming requests to registered routes?",
+          "expected_symbols": [
+            "Router.match"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 9.190999990096316,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.route",
+              "start_line": 1133,
+              "end_line": 1136,
+              "score": 0.808409571647644
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.match",
+              "start_line": 824,
+              "end_line": 828,
+              "score": 0.8020949363708496
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Router.match",
+              "start_line": 430,
+              "end_line": 463,
+              "score": 0.7939599752426147
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.route",
+              "start_line": 843,
+              "end_line": 892,
+              "score": 0.7876927852630615
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/faq.rst",
+              "symbol": null,
+              "start_line": 141,
+              "end_line": 220,
+              "score": 0.7862203121185303
+            }
+          ]
+        },
+        {
+          "id": "R05",
+          "category": "implementation",
+          "query": "How are routing rules added to the router?",
+          "expected_symbols": [
+            "Router.add"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.857299999566749,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Router.add",
+              "start_line": 329,
+              "end_line": 403,
+              "score": 0.7557764053344727
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Router._itertokens",
+              "start_line": 308,
+              "end_line": 327,
+              "score": 0.7372982501983643
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.assertMatches",
+              "start_line": 25,
+              "end_line": 29,
+              "score": 0.7372528314590454
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.add_route",
+              "start_line": 836,
+              "end_line": 841,
+              "score": 0.7349263429641724
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.test_lots_of_routes",
+              "start_line": 158,
+              "end_line": 162,
+              "score": 0.72751384973526
+            }
+          ]
+        },
+        {
+          "id": "R06",
+          "category": "implementation",
+          "query": "How does Bottle register a route using a decorator?",
+          "expected_symbols": [
+            "Bottle.route"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.931000007782131,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.route",
+              "start_line": 843,
+              "end_line": 892,
+              "score": 0.8529613018035889
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Route.__init__",
+              "start_line": 472,
+              "end_line": 494,
+              "score": 0.8352363705635071
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Route._make_callback",
+              "start_line": 522,
+              "end_line": 531,
+              "score": 0.8140027523040771
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_route.py",
+              "symbol": "TestRoute.test_unwrap_closure_callable",
+              "start_line": 97,
+              "end_line": 106,
+              "score": 0.8115473985671997
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.add_route",
+              "start_line": 836,
+              "end_line": 841,
+              "score": 0.8054854869842529
+            }
+          ]
+        },
+        {
+          "id": "R07",
+          "category": "execution",
+          "query": "How does Bottle process an incoming WSGI request?",
+          "expected_symbols": [
+            "Bottle.wsgi",
+            "Bottle._handle"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 9.360099997138605,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.wsgi",
+              "start_line": 1053,
+              "end_line": 1083,
+              "score": 0.8399379253387451
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._mount_wsgi",
+              "start_line": 675,
+              "end_line": 709,
+              "score": 0.8333911895751953
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._handle",
+              "start_line": 939,
+              "end_line": 978,
+              "score": 0.8182082176208496
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.__call__",
+              "start_line": 1085,
+              "end_line": 1087,
+              "score": 0.8129870891571045
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest",
+              "start_line": 1107,
+              "end_line": 1120,
+              "score": 0.8016741871833801
+            }
+          ]
+        },
+        {
+          "id": "R08",
+          "category": "execution",
+          "query": "How are application exceptions handled during request processing?",
+          "expected_symbols": [
+            "Bottle._handle",
+            "Bottle.wsgi"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 11.351900000590831,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 351,
+              "end_line": 430,
+              "score": 0.6961907148361206
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestRouteDecorator.test_after_request_hooks_may_rise_response_exception",
+              "start_line": 393,
+              "end_line": 408,
+              "score": 0.6959893703460693
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestRouteDecorator.test_after_request_hooks_run_after_exception",
+              "start_line": 353,
+              "end_line": 371,
+              "score": 0.6939783096313477
+            },
+            {
+              "rank": 4,
+              "file_path": "test/tools.py",
+              "symbol": "ServerTestBase.urlopen",
+              "start_line": 89,
+              "end_line": 121,
+              "score": 0.6798945665359497
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestRouteDecorator.test_after_request_hooks_run_after_exception_in_before_hook",
+              "start_line": 373,
+              "end_line": 391,
+              "score": 0.677932858467102
+            }
+          ]
+        },
+        {
+          "id": "R09",
+          "category": "implementation",
+          "query": "How does Bottle parse JSON request bodies?",
+          "expected_symbols": [
+            "BaseRequest.json"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.169199988013133,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.json",
+              "start_line": 1237,
+              "end_line": 1254,
+              "score": 0.8243300914764404
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest._body",
+              "start_line": 1292,
+              "end_line": 1311,
+              "score": 0.7701034545898438
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "_parse_http_header",
+              "start_line": 2908,
+              "end_line": 2938,
+              "score": 0.7661879658699036
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.files",
+              "start_line": 1225,
+              "end_line": 1235,
+              "score": 0.7617547512054443
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.query",
+              "start_line": 1190,
+              "end_line": 1200,
+              "score": 0.761568546295166
+            }
+          ]
+        },
+        {
+          "id": "R10",
+          "category": "implementation",
+          "query": "How are URL query parameters parsed?",
+          "expected_symbols": [
+            "BaseRequest.query"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.047600000281818,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.query",
+              "start_line": 1190,
+              "end_line": 1200,
+              "score": 0.7905777096748352
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.query_string",
+              "start_line": 1407,
+              "end_line": 1411,
+              "score": 0.7367849349975586
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "_parse_http_header",
+              "start_line": 2908,
+              "end_line": 2938,
+              "score": 0.7214677929878235
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.urlparts",
+              "start_line": 1384,
+              "end_line": 1400,
+              "score": 0.7097614407539368
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRequest.test_params",
+              "start_line": 220,
+              "end_line": 231,
+              "score": 0.7066798210144043
+            }
+          ]
+        },
+        {
+          "id": "R11",
+          "category": "implementation",
+          "query": "How does Bottle access HTTP request headers?",
+          "expected_symbols": [
+            "BaseRequest.headers",
+            "BaseRequest.get_header"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 7.596300012664869,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 491,
+              "end_line": 570,
+              "score": 0.8210717439651489
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.headers",
+              "start_line": 1154,
+              "end_line": 1158,
+              "score": 0.8203260898590088
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "_parse_http_header",
+              "start_line": 2908,
+              "end_line": 2938,
+              "score": 0.7787617444992065
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest",
+              "start_line": 1107,
+              "end_line": 1120,
+              "score": 0.7786078453063965
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._cast",
+              "start_line": 980,
+              "end_line": 1051,
+              "score": 0.777588963508606
+            }
+          ]
+        },
+        {
+          "id": "R12",
+          "category": "security",
+          "query": "How does Bottle serve static files and prevent directory traversal?",
+          "expected_symbols": [
+            "static_file"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 9.01329999032896,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": null,
+              "start_line": 115,
+              "end_line": 117,
+              "score": 0.7766292095184326
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "static_file",
+              "start_line": 2725,
+              "end_line": 2804,
+              "score": 0.7710185050964355
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 0.763668417930603
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/tutorial_app.rst",
+              "symbol": null,
+              "start_line": 141,
+              "end_line": 220,
+              "score": 0.7531101107597351
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 29,
+              "score": 0.7521169185638428
+            }
+          ]
+        },
+        {
+          "id": "R13",
+          "category": "architecture",
+          "query": "How are plugins installed into a Bottle application?",
+          "expected_symbols": [
+            "Bottle.install"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 7.541499988292344,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.install",
+              "start_line": 774,
+              "end_line": 784,
+              "score": 0.8394367694854736
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/plugins/dev.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.7894853949546814
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "TemplatePlugin.setup",
+              "start_line": 1991,
+              "end_line": 1992,
+              "score": 0.7868927121162415
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.close",
+              "start_line": 815,
+              "end_line": 818,
+              "score": 0.7729515433311462
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.uninstall",
+              "start_line": 786,
+              "end_line": 799,
+              "score": 0.7707158327102661
+            }
+          ]
+        },
+        {
+          "id": "R14",
+          "category": "architecture",
+          "query": "How does Bottle apply plugins to route callbacks?",
+          "expected_symbols": [
+            "Route._make_callback"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.209400003077462,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Route._make_callback",
+              "start_line": 522,
+              "end_line": 531,
+              "score": 0.8656797409057617
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.route",
+              "start_line": 843,
+              "end_line": 892,
+              "score": 0.8403594493865967
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Route.__init__",
+              "start_line": 472,
+              "end_line": 494,
+              "score": 0.8328711986541748
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Route.all_plugins",
+              "start_line": 511,
+              "end_line": 520,
+              "score": 0.8048306703567505
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.7978237867355347
+            }
+          ]
+        },
+        {
+          "id": "R15",
+          "category": "implementation",
+          "query": "How does Bottle generate HTTP redirect responses?",
+          "expected_symbols": [
+            "redirect"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.775200003990903,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "redirect",
+              "start_line": 2702,
+              "end_line": 2711,
+              "score": 0.8248924016952515
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRedirect.assertRedirect",
+              "start_line": 776,
+              "end_line": 790,
+              "score": 0.7832112312316895
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRedirect.test_redirect_preserve_cookies",
+              "start_line": 870,
+              "end_line": 879,
+              "score": 0.7829701900482178
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.wsgi",
+              "start_line": 1053,
+              "end_line": 1083,
+              "score": 0.7565525770187378
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._handle",
+              "start_line": 939,
+              "end_line": 978,
+              "score": 0.7523238658905029
+            }
+          ]
+        },
+        {
+          "id": "R16",
+          "category": "implementation",
+          "query": "How does Bottle abort a request with an HTTP error?",
+          "expected_symbols": [
+            "abort"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.028099994291551,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "abort",
+              "start_line": 2697,
+              "end_line": 2699,
+              "score": 0.8537739515304565
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 351,
+              "end_line": 430,
+              "score": 0.8324892520904541
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "HTTPError",
+              "start_line": 1920,
+              "end_line": 1924,
+              "score": 0.8058121800422668
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.wsgi",
+              "start_line": 1053,
+              "end_line": 1083,
+              "score": 0.777881383895874
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.error",
+              "start_line": 914,
+              "end_line": 934,
+              "score": 0.7753552198410034
+            }
+          ]
+        },
+        {
+          "id": "R17",
+          "category": "identifier",
+          "query": "BaseResponse.set_header",
+          "expected_symbols": [
+            "BaseResponse.set_header"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.626600007526577,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.set_header",
+              "start_line": 1714,
+              "end_line": 1717,
+              "score": 0.8442246317863464
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestResponse.test_set_header",
+              "start_line": 691,
+              "end_line": 703,
+              "score": 0.8069509267807007
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse._setdefault_header",
+              "start_line": 1719,
+              "end_line": 1720,
+              "score": 0.8038308620452881
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.add_header",
+              "start_line": 1722,
+              "end_line": 1724,
+              "score": 0.7939536571502686
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse",
+              "start_line": 1590,
+              "end_line": 1609,
+              "score": 0.7851076722145081
+            }
+          ]
+        },
+        {
+          "id": "R18",
+          "category": "identifier",
+          "query": "Router.build",
+          "expected_symbols": [
+            "Router.build"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 8.425699998042546,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Router.build",
+              "start_line": 417,
+              "end_line": 428,
+              "score": 0.7939500212669373
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuildFilter",
+              "start_line": 126,
+              "end_line": 134,
+              "score": 0.7925717830657959
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuild",
+              "start_line": 100,
+              "end_line": 111,
+              "score": 0.7810850143432617
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuildAnon",
+              "start_line": 113,
+              "end_line": 124,
+              "score": 0.7712167501449585
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "RouteBuildError",
+              "start_line": 248,
+              "end_line": 249,
+              "score": 0.7395763397216797
+            }
+          ]
+        },
+        {
+          "id": "R19",
+          "category": "implementation",
+          "query": "How does Bottle render a SimpleTemplate template?",
+          "expected_symbols": [
+            "SimpleTemplate.render"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 11.597300006542355,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "SimpleTemplate",
+              "start_line": 4136,
+              "end_line": 4136,
+              "score": 0.8662808537483215
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/stpl.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.8616710305213928
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "SimpleTemplate.render",
+              "start_line": 4201,
+              "end_line": 4209,
+              "score": 0.8447147607803345
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "template",
+              "start_line": 4399,
+              "end_line": 4423,
+              "score": 0.8398581147193909
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseTemplate",
+              "start_line": 3982,
+              "end_line": 3987,
+              "score": 0.8290804028511047
+            }
+          ]
+        },
+        {
+          "id": "R20",
+          "category": "architecture",
+          "query": "How does Bottle start its HTTP server?",
+          "expected_symbols": [
+            "run"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.147699998924509,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "run",
+              "start_line": 3893,
+              "end_line": 3929,
+              "score": 0.7795236706733704
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 0.7764419317245483
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "run",
+              "start_line": 3823,
+              "end_line": 3902,
+              "score": 0.7754455208778381
+            },
+            {
+              "rank": 4,
+              "file_path": "test/tools.py",
+              "symbol": "ServerTestBase.setUp",
+              "start_line": 82,
+              "end_line": 87,
+              "score": 0.762541651725769
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/tutorial_app.rst",
+              "symbol": null,
+              "start_line": 141,
+              "end_line": 220,
+              "score": 0.7554063200950623
+            }
+          ]
+        }
+      ]
+    },
+    "keyword": {
+      "metrics": {
+        "queries": 20,
+        "hit_rate_at_1": 0.25,
+        "hit_rate_at_3": 0.35,
+        "hit_rate_at_5": 0.55,
+        "mrr_at_5": 0.35,
+        "average_latency_ms": 1.737,
+        "p95_latency_ms": 3.023
+      },
+      "records": [
+        {
+          "id": "R01",
+          "category": "security",
+          "query": "How does Bottle validate signed cookies?",
+          "expected_symbols": [
+            "BaseRequest.get_cookie"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 1.67199999850709,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.cookies",
+              "start_line": 1164,
+              "end_line": 1170,
+              "score": 15.018955813803203
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookiesWithPickle",
+              "start_line": 44,
+              "end_line": 44,
+              "score": 14.529999192363714
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies",
+              "start_line": 9,
+              "end_line": 9,
+              "score": 13.608683092901437
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.tear_down",
+              "start_line": 16,
+              "end_line": 17,
+              "score": 13.202653904707045
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.setUp",
+              "start_line": 10,
+              "end_line": 14,
+              "score": 12.871616837187851
+            }
+          ]
+        },
+        {
+          "id": "R02",
+          "category": "security",
+          "query": "How are signed cookies created?",
+          "expected_symbols": [
+            "BaseResponse.set_cookie"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 1.8865000020014122,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.cookies",
+              "start_line": 1164,
+              "end_line": 1170,
+              "score": 15.197247402971993
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookiesWithPickle",
+              "start_line": 44,
+              "end_line": 44,
+              "score": 14.529999192363714
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies",
+              "start_line": 9,
+              "end_line": 9,
+              "score": 13.608683092901437
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookiesWithPickle.testValid",
+              "start_line": 49,
+              "end_line": 51,
+              "score": 12.638301941573996
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookiesWithPickle.testWrongKey",
+              "start_line": 53,
+              "end_line": 55,
+              "score": 12.481245229630073
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "category": "identifier",
+          "query": "_wsgi_recode",
+          "expected_symbols": [
+            "_wsgi_recode"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 1.1283999920124188,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "_wsgi_recode",
+              "start_line": 106,
+              "end_line": 110,
+              "score": 21.991757683102634
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "WSGIHeaderDict.__getitem__",
+              "start_line": 2218,
+              "end_line": 2219,
+              "score": 18.891091848819627
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._mount_wsgi",
+              "start_line": 675,
+              "end_line": 709,
+              "score": 14.489667551003368
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.cookies",
+              "start_line": 1164,
+              "end_line": 1170,
+              "score": 13.371505933937051
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._handle",
+              "start_line": 939,
+              "end_line": 978,
+              "score": 9.983308188053794
+            }
+          ]
+        },
+        {
+          "id": "R04",
+          "category": "implementation",
+          "query": "How does Bottle match incoming requests to registered routes?",
+          "expected_symbols": [
+            "Router.match"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 2.075600001262501,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 211,
+              "end_line": 290,
+              "score": 14.555619108783887
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Router",
+              "start_line": 261,
+              "end_line": 279,
+              "score": 13.891591492690283
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 141,
+              "end_line": 220,
+              "score": 12.866348664269642
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/routing.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 12.06314246816715
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 140,
+              "score": 11.331197290670183
+            }
+          ]
+        },
+        {
+          "id": "R05",
+          "category": "implementation",
+          "query": "How are routing rules added to the router?",
+          "expected_symbols": [
+            "Router.add"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 2.4418999964836985,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/routing.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 115,
+              "score": 15.628656770890942
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Router.__init__",
+              "start_line": 280,
+              "end_line": 295,
+              "score": 13.737556166273773
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Router",
+              "start_line": 261,
+              "end_line": 279,
+              "score": 13.654654287795196
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/routing.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 13.496588918629914
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 141,
+              "end_line": 220,
+              "score": 12.949106011256543
+            }
+          ]
+        },
+        {
+          "id": "R06",
+          "category": "implementation",
+          "query": "How does Bottle register a route using a decorator?",
+          "expected_symbols": [
+            "Bottle.route"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 3.851699992083013,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.error",
+              "start_line": 914,
+              "end_line": 934,
+              "score": 15.863732059906297
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/routing.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 115,
+              "score": 13.012560713113983
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_route.py",
+              "symbol": "TestRoute.test_callback_inspection_multiple_args",
+              "start_line": 44,
+              "end_line": 64,
+              "score": 11.754740589137825
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.route",
+              "start_line": 843,
+              "end_line": 892,
+              "score": 11.540519210838394
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 140,
+              "score": 11.479386888262157
+            }
+          ]
+        },
+        {
+          "id": "R07",
+          "category": "execution",
+          "query": "How does Bottle process an incoming WSGI request?",
+          "expected_symbols": [
+            "Bottle.wsgi",
+            "Bottle._handle"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 1.9897000020137057,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 13.441898493004242
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "StplParser.process_inline",
+              "start_line": 4388,
+              "end_line": 4391,
+              "score": 10.813220901499635
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/deployment.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 112,
+              "score": 10.188087766017443
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.__setitem__",
+              "start_line": 1512,
+              "end_line": 1529,
+              "score": 9.140532987801931
+            },
+            {
+              "rank": 5,
+              "file_path": "test/__init__.py",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 14,
+              "score": 9.080479886184705
+            }
+          ]
+        },
+        {
+          "id": "R08",
+          "category": "execution",
+          "query": "How are application exceptions handled during request processing?",
+          "expected_symbols": [
+            "Bottle._handle",
+            "Bottle.wsgi"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 2.0407000120030716,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle",
+              "start_line": 582,
+              "end_line": 590,
+              "score": 12.889591206966283
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Bottle",
+              "start_line": 628,
+              "end_line": 634,
+              "score": 11.281135462157218
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "HTTPResponse",
+              "start_line": 1901,
+              "end_line": 1908,
+              "score": 9.794833543677502
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "LocalRequest",
+              "start_line": 1874,
+              "end_line": 1881,
+              "score": 8.988209100992872
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/api.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 8.845536342161077
+            }
+          ]
+        },
+        {
+          "id": "R09",
+          "category": "implementation",
+          "query": "How does Bottle parse JSON request bodies?",
+          "expected_symbols": [
+            "BaseRequest.json"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 1.578400013386272,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "test/test_environ.py",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 17,
+              "score": 12.81134130266613
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.json",
+              "start_line": 1237,
+              "end_line": 1254,
+              "score": 10.958009213208152
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRequest.test_json_tobig",
+              "start_line": 374,
+              "end_line": 382,
+              "score": 10.877136647798228
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": null,
+              "start_line": 62,
+              "end_line": 105,
+              "score": 9.821220813801169
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_outputfilter.py",
+              "symbol": "TestOutputFilter.test_json_custom_plugin",
+              "start_line": 123,
+              "end_line": 129,
+              "score": 9.628356020884706
+            }
+          ]
+        },
+        {
+          "id": "R10",
+          "category": "implementation",
+          "query": "How are URL query parameters parsed?",
+          "expected_symbols": [
+            "BaseRequest.query"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 1.9767000048886985,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.query",
+              "start_line": 1190,
+              "end_line": 1200,
+              "score": 23.53602249398211
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Router.build",
+              "start_line": 417,
+              "end_line": 428,
+              "score": 12.615219415390612
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 491,
+              "end_line": 570,
+              "score": 11.86221715856371
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.query_string",
+              "start_line": 1407,
+              "end_line": 1411,
+              "score": 11.741569258299004
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.forms",
+              "start_line": 1202,
+              "end_line": 1212,
+              "score": 11.144295181070529
+            }
+          ]
+        },
+        {
+          "id": "R11",
+          "category": "implementation",
+          "query": "How does Bottle access HTTP request headers?",
+          "expected_symbols": [
+            "BaseRequest.headers",
+            "BaseRequest.get_header"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 1.5551999968010932,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.headers",
+              "start_line": 1154,
+              "end_line": 1158,
+              "score": 17.50213327898835
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRequest.test_header_access",
+              "start_line": 129,
+              "end_line": 138,
+              "score": 15.5448423357747
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/faq.rst",
+              "symbol": null,
+              "start_line": 211,
+              "end_line": 290,
+              "score": 14.843644275272998
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRequest.test_header_access_special",
+              "start_line": 140,
+              "end_line": 147,
+              "score": 12.736674731208737
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse",
+              "start_line": 1590,
+              "end_line": 1609,
+              "score": 12.154828881244281
+            }
+          ]
+        },
+        {
+          "id": "R12",
+          "category": "security",
+          "query": "How does Bottle serve static files and prevent directory traversal?",
+          "expected_symbols": [
+            "static_file"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 3.0230999982450157,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 211,
+              "end_line": 290,
+              "score": 21.050745323530194
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/tutorial_app.rst",
+              "symbol": null,
+              "start_line": 491,
+              "end_line": 570,
+              "score": 14.981491886075624
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_sendfile.py",
+              "symbol": "TestSendFile.test_etag_overrides_ims",
+              "start_line": 154,
+              "end_line": 170,
+              "score": 12.65965114121142
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "static_file",
+              "start_line": 2725,
+              "end_line": 2804,
+              "score": 11.875435408183181
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "FileUpload.save",
+              "start_line": 2673,
+              "end_line": 2690,
+              "score": 11.56529283668235
+            }
+          ]
+        },
+        {
+          "id": "R13",
+          "category": "architecture",
+          "query": "How are plugins installed into a Bottle application?",
+          "expected_symbols": [
+            "Bottle.install"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 1.9060000049648806,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.close",
+              "start_line": 815,
+              "end_line": 818,
+              "score": 16.81867843514147
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/plugins/dev.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 16.52106484391545
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 140,
+              "score": 16.365130036233012
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 16.161759015930325
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Route.__init__",
+              "start_line": 472,
+              "end_line": 494,
+              "score": 15.176923526412375
+            }
+          ]
+        },
+        {
+          "id": "R14",
+          "category": "architecture",
+          "query": "How does Bottle apply plugins to route callbacks?",
+          "expected_symbols": [
+            "Route._make_callback"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 1.2692000018432736,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/plugins/dev.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 18.26405457198201
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 17.67741536630302
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.route",
+              "start_line": 843,
+              "end_line": 892,
+              "score": 16.78450897904871
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/plugins/dev.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 16.352153431990775
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 140,
+              "score": 16.294296283021477
+            }
+          ]
+        },
+        {
+          "id": "R15",
+          "category": "implementation",
+          "query": "How does Bottle generate HTTP redirect responses?",
+          "expected_symbols": [
+            "redirect"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 1.0615999926812947,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRedirect.test_redirect_preserve_cookies",
+              "start_line": 870,
+              "end_line": 879,
+              "score": 12.287493734768479
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestWsgi.test_303",
+              "start_line": 129,
+              "end_line": 142,
+              "score": 11.547085799995596
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRedirect.assertRedirect",
+              "start_line": 776,
+              "end_line": 790,
+              "score": 11.329186329291952
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "redirect",
+              "start_line": 2702,
+              "end_line": 2711,
+              "score": 11.30357826693468
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRedirect.test_relative_path",
+              "start_line": 805,
+              "end_line": 830,
+              "score": 10.50799860398687
+            }
+          ]
+        },
+        {
+          "id": "R16",
+          "category": "implementation",
+          "query": "How does Bottle abort a request with an HTTP error?",
+          "expected_symbols": [
+            "abort"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 1.3373999972827733,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 351,
+              "end_line": 430,
+              "score": 19.86235126529881
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "abort",
+              "start_line": 2697,
+              "end_line": 2699,
+              "score": 18.165277848204283
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestRouteDecorator.test_after_request_sees_HTTPError_response",
+              "start_line": 336,
+              "end_line": 351,
+              "score": 15.573520158284866
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestWsgi.test_401",
+              "start_line": 117,
+              "end_line": 127,
+              "score": 15.35000499413258
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 281,
+              "end_line": 360,
+              "score": 14.80123689716704
+            }
+          ]
+        },
+        {
+          "id": "R17",
+          "category": "identifier",
+          "query": "BaseResponse.set_header",
+          "expected_symbols": [
+            "BaseResponse.set_header"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 1.2067999923601747,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.set_header",
+              "start_line": 1714,
+              "end_line": 1717,
+              "score": 24.538776129413726
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 351,
+              "end_line": 430,
+              "score": 19.486436673347352
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestResponse.test_wsgi_header_values",
+              "start_line": 499,
+              "end_line": 507,
+              "score": 19.008719113659332
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestResponse.test_append_header",
+              "start_line": 705,
+              "end_line": 717,
+              "score": 18.54217941689059
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestResponse.test_prevent_control_characters_in_headers",
+              "start_line": 735,
+              "end_line": 755,
+              "score": 16.070117908310316
+            }
+          ]
+        },
+        {
+          "id": "R18",
+          "category": "identifier",
+          "query": "Router.build",
+          "expected_symbols": [
+            "Router.build"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 0.36720000207424164,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuildFilter",
+              "start_line": 126,
+              "end_line": 134,
+              "score": 13.343004820554878
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuildAnon",
+              "start_line": 113,
+              "end_line": 124,
+              "score": 13.1966206247109
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuild",
+              "start_line": 100,
+              "end_line": 111,
+              "score": 13.01726311599812
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Router.build",
+              "start_line": 417,
+              "end_line": 428,
+              "score": 10.49742531263639
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.get_url",
+              "start_line": 830,
+              "end_line": 834,
+              "score": 9.29215425220571
+            }
+          ]
+        },
+        {
+          "id": "R19",
+          "category": "implementation",
+          "query": "How does Bottle render a SimpleTemplate template?",
+          "expected_symbols": [
+            "SimpleTemplate.render"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 1.3949999993201345,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "SimpleTemplate.render",
+              "start_line": 4201,
+              "end_line": 4209,
+              "score": 23.5908145591823
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_stpl.py",
+              "symbol": "TestSimpleTemplate.test_global_config",
+              "start_line": 226,
+              "end_line": 229,
+              "score": 22.860990142635686
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/stpl.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 22.308445139906222
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_stpl.py",
+              "symbol": "TestSimpleTemplate.test_error",
+              "start_line": 184,
+              "end_line": 187,
+              "score": 22.063497891550217
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "SimpleTemplate",
+              "start_line": 4136,
+              "end_line": 4136,
+              "score": 21.931095654200977
+            }
+          ]
+        },
+        {
+          "id": "R20",
+          "category": "architecture",
+          "query": "How does Bottle start its HTTP server?",
+          "expected_symbols": [
+            "run"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 0.9838999976636842,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "FapwsServer.run",
+              "start_line": 3547,
+              "end_line": 3567,
+              "score": 14.008448563216717
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "TornadoServer.run",
+              "start_line": 3573,
+              "end_line": 3578,
+              "score": 11.278386333503496
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 10.019048981636214
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 9.818585241114832
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/faq.rst",
+              "symbol": null,
+              "start_line": 211,
+              "end_line": 290,
+              "score": 9.624683451613656
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "metrics": {
+        "queries": 20,
+        "hit_rate_at_1": 0.45,
+        "hit_rate_at_3": 0.65,
+        "hit_rate_at_5": 0.75,
+        "mrr_at_5": 0.5667,
+        "average_latency_ms": 11.469,
+        "p95_latency_ms": 13.543
+      },
+      "records": [
+        {
+          "id": "R01",
+          "category": "security",
+          "query": "How does Bottle validate signed cookies?",
+          "expected_symbols": [
+            "BaseRequest.get_cookie"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 17.031900002621114,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.cookies",
+              "start_line": 1164,
+              "end_line": 1170,
+              "score": 0.032266458495966696
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.testValid",
+              "start_line": 29,
+              "end_line": 34,
+              "score": 0.03047794966520434
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.setUp",
+              "start_line": 10,
+              "end_line": 14,
+              "score": 0.030309988518943745
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.set_cookie",
+              "start_line": 1761,
+              "end_line": 1840,
+              "score": 0.030017921146953404
+            },
+            {
+              "rank": 5,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookies.testWrongKey",
+              "start_line": 36,
+              "end_line": 41,
+              "score": 0.029138513513513514
+            }
+          ]
+        },
+        {
+          "id": "R02",
+          "category": "security",
+          "query": "How are signed cookies created?",
+          "expected_symbols": [
+            "BaseResponse.set_cookie"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 12.028199998894706,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.cookies",
+              "start_line": 1164,
+              "end_line": 1170,
+              "score": 0.032266458495966696
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.set_cookie",
+              "start_line": 1761,
+              "end_line": 1840,
+              "score": 0.031099324975891997
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.get_cookie",
+              "start_line": 1172,
+              "end_line": 1188,
+              "score": 0.029827662395050816
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_securecookies.py",
+              "symbol": "TestSignedCookiesWithPickle.setUp",
+              "start_line": 45,
+              "end_line": 47,
+              "score": 0.02964426877470356
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 421,
+              "end_line": 500,
+              "score": 0.029631255487269532
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "category": "identifier",
+          "query": "_wsgi_recode",
+          "expected_symbols": [
+            "_wsgi_recode"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.09500000893604,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "_wsgi_recode",
+              "start_line": 106,
+              "end_line": 110,
+              "score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "WSGIHeaderDict.__getitem__",
+              "start_line": 2218,
+              "end_line": 2219,
+              "score": 0.03225806451612903
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._mount_wsgi",
+              "start_line": 675,
+              "end_line": 709,
+              "score": 0.031746031746031744
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestWsgi",
+              "start_line": 7,
+              "end_line": 9,
+              "score": 0.030309988518943745
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "WSGIFileWrapper",
+              "start_line": 2503,
+              "end_line": 2503,
+              "score": 0.027364110201042444
+            }
+          ]
+        },
+        {
+          "id": "R04",
+          "category": "implementation",
+          "query": "How does Bottle match incoming requests to registered routes?",
+          "expected_symbols": [
+            "Router.match"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 13.542500004405156,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 141,
+              "end_line": 220,
+              "score": 0.030158730158730156
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/routing.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.028283227848101264
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Router._itertokens",
+              "start_line": 308,
+              "end_line": 327,
+              "score": 0.027313266443701224
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.merge",
+              "start_line": 764,
+              "end_line": 772,
+              "score": 0.027222222222222224
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.route",
+              "start_line": 1133,
+              "end_line": 1136,
+              "score": 0.01639344262295082
+            }
+          ]
+        },
+        {
+          "id": "R05",
+          "category": "implementation",
+          "query": "How are routing rules added to the router?",
+          "expected_symbols": [
+            "Router.add"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 12.373399993521161,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Router",
+              "start_line": 261,
+              "end_line": 279,
+              "score": 0.031024531024531024
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/routing.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 115,
+              "score": 0.030679156908665108
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Router.__init__",
+              "start_line": 280,
+              "end_line": 295,
+              "score": 0.03021353930031804
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/routing.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.028782894736842105
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Router.match",
+              "start_line": 430,
+              "end_line": 463,
+              "score": 0.028258706467661692
+            }
+          ]
+        },
+        {
+          "id": "R06",
+          "category": "implementation",
+          "query": "How does Bottle register a route using a decorator?",
+          "expected_symbols": [
+            "Bottle.route"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.121999996248633,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.route",
+              "start_line": 843,
+              "end_line": 892,
+              "score": 0.032018442622950824
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.error",
+              "start_line": 914,
+              "end_line": 934,
+              "score": 0.02921395544346364
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.hook",
+              "start_line": 665,
+              "end_line": 673,
+              "score": 0.02813852813852814
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 141,
+              "end_line": 220,
+              "score": 0.027046783625730993
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Route.__init__",
+              "start_line": 472,
+              "end_line": 494,
+              "score": 0.016129032258064516
+            }
+          ]
+        },
+        {
+          "id": "R07",
+          "category": "execution",
+          "query": "How does Bottle process an incoming WSGI request?",
+          "expected_symbols": [
+            "Bottle.wsgi",
+            "Bottle._handle"
+          ],
+          "first_relevant_rank": 3,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.3333333333333333,
+          "latency_ms": 11.687799997162074,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.__setitem__",
+              "start_line": 1512,
+              "end_line": 1529,
+              "score": 0.0293236301369863
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.__init__",
+              "start_line": 1121,
+              "end_line": 1126,
+              "score": 0.027425373134328357
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.wsgi",
+              "start_line": 1053,
+              "end_line": 1083,
+              "score": 0.01639344262295082
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 0.01639344262295082
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle._mount_wsgi",
+              "start_line": 675,
+              "end_line": 709,
+              "score": 0.016129032258064516
+            }
+          ]
+        },
+        {
+          "id": "R08",
+          "category": "execution",
+          "query": "How are application exceptions handled during request processing?",
+          "expected_symbols": [
+            "Bottle._handle",
+            "Bottle.wsgi"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 11.842100007925183,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle",
+              "start_line": 628,
+              "end_line": 634,
+              "score": 0.0304147465437788
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/api.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 0.030309988518943745
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 351,
+              "end_line": 430,
+              "score": 0.03009207275993712
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.json",
+              "start_line": 1237,
+              "end_line": 1254,
+              "score": 0.027425373134328357
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.app",
+              "start_line": 1128,
+              "end_line": 1131,
+              "score": 0.027417840375586856
+            }
+          ]
+        },
+        {
+          "id": "R09",
+          "category": "implementation",
+          "query": "How does Bottle parse JSON request bodies?",
+          "expected_symbols": [
+            "BaseRequest.json"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.153600000194274,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.json",
+              "start_line": 1237,
+              "end_line": 1254,
+              "score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "JSONPlugin",
+              "start_line": 1943,
+              "end_line": 1946,
+              "score": 0.027417840375586856
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_environ.py",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 17,
+              "score": 0.01639344262295082
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest._body",
+              "start_line": 1292,
+              "end_line": 1311,
+              "score": 0.016129032258064516
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "_parse_http_header",
+              "start_line": 2908,
+              "end_line": 2938,
+              "score": 0.015873015873015872
+            }
+          ]
+        },
+        {
+          "id": "R10",
+          "category": "implementation",
+          "query": "How are URL query parameters parsed?",
+          "expected_symbols": [
+            "BaseRequest.query"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.558600002899766,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.query",
+              "start_line": 1190,
+              "end_line": 1200,
+              "score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.query_string",
+              "start_line": 1407,
+              "end_line": 1411,
+              "score": 0.031754032258064516
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.urlparts",
+              "start_line": 1384,
+              "end_line": 1400,
+              "score": 0.030330882352941176
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 561,
+              "end_line": 640,
+              "score": 0.030303030303030304
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Router.build",
+              "start_line": 417,
+              "end_line": 428,
+              "score": 0.029827662395050816
+            }
+          ]
+        },
+        {
+          "id": "R11",
+          "category": "implementation",
+          "query": "How does Bottle access HTTP request headers?",
+          "expected_symbols": [
+            "BaseRequest.headers",
+            "BaseRequest.get_header"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.000400001648813,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest.headers",
+              "start_line": 1154,
+              "end_line": 1158,
+              "score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 491,
+              "end_line": 570,
+              "score": 0.031544957774465976
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/api.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 0.03007688828584351
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "BaseRequest",
+              "start_line": 1107,
+              "end_line": 1120,
+              "score": 0.028782894736842105
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "static_file",
+              "start_line": 2795,
+              "end_line": 2834,
+              "score": 0.02782608695652174
+            }
+          ]
+        },
+        {
+          "id": "R12",
+          "category": "security",
+          "query": "How does Bottle serve static files and prevent directory traversal?",
+          "expected_symbols": [
+            "static_file"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.205200004042126,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "static_file",
+              "start_line": 2725,
+              "end_line": 2804,
+              "score": 0.031754032258064516
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": null,
+              "start_line": 115,
+              "end_line": 117,
+              "score": 0.01639344262295082
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 211,
+              "end_line": 290,
+              "score": 0.01639344262295082
+            },
+            {
+              "rank": 4,
+              "file_path": "docs/tutorial_app.rst",
+              "symbol": null,
+              "start_line": 491,
+              "end_line": 570,
+              "score": 0.016129032258064516
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 0.015873015873015872
+            }
+          ]
+        },
+        {
+          "id": "R13",
+          "category": "architecture",
+          "query": "How are plugins installed into a Bottle application?",
+          "expected_symbols": [
+            "Bottle.install"
+          ],
+          "first_relevant_rank": null,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 0,
+          "reciprocal_rank": 0,
+          "latency_ms": 10.051399993244559,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/plugins/dev.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.03225806451612903
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.close",
+              "start_line": 815,
+              "end_line": 818,
+              "score": 0.032018442622950824
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Route.__init__",
+              "start_line": 472,
+              "end_line": 494,
+              "score": 0.02967032967032967
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.__init__",
+              "start_line": 598,
+              "end_line": 627,
+              "score": 0.02821939586645469
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.027783137179239824
+            }
+          ]
+        },
+        {
+          "id": "R14",
+          "category": "architecture",
+          "query": "How does Bottle apply plugins to route callbacks?",
+          "expected_symbols": [
+            "Route._make_callback"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 11.892900001839735,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.route",
+              "start_line": 843,
+              "end_line": 892,
+              "score": 0.03200204813108039
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.0315136476426799
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "Route.__init__",
+              "start_line": 472,
+              "end_line": 494,
+              "score": 0.031024531024531024
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "Route._make_callback",
+              "start_line": 522,
+              "end_line": 531,
+              "score": 0.030679156908665108
+            },
+            {
+              "rank": 5,
+              "file_path": "docs/plugins/index.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 140,
+              "score": 0.030309988518943745
+            }
+          ]
+        },
+        {
+          "id": "R15",
+          "category": "implementation",
+          "query": "How does Bottle generate HTTP redirect responses?",
+          "expected_symbols": [
+            "redirect"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 10.09429999976419,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRedirect.test_redirect_preserve_cookies",
+              "start_line": 870,
+              "end_line": 879,
+              "score": 0.032266458495966696
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "redirect",
+              "start_line": 2702,
+              "end_line": 2711,
+              "score": 0.032018442622950824
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestRedirect.assertRedirect",
+              "start_line": 776,
+              "end_line": 790,
+              "score": 0.03200204813108039
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestWsgi.test_303",
+              "start_line": 129,
+              "end_line": 142,
+              "score": 0.030621785881252923
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": null,
+              "start_line": 4529,
+              "end_line": 4545,
+              "score": 0.027912386121341344
+            }
+          ]
+        },
+        {
+          "id": "R16",
+          "category": "implementation",
+          "query": "How does Bottle abort a request with an HTTP error?",
+          "expected_symbols": [
+            "abort"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.766400009742938,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "abort",
+              "start_line": 2697,
+              "end_line": 2699,
+              "score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 351,
+              "end_line": 430,
+              "score": 0.03252247488101534
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestWsgi.test_401",
+              "start_line": 117,
+              "end_line": 127,
+              "score": 0.03055037313432836
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_wsgi.py",
+              "symbol": "TestRouteDecorator.test_after_request_sees_HTTPError_response",
+              "start_line": 336,
+              "end_line": 351,
+              "score": 0.029957522915269395
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "Bottle.error",
+              "start_line": 914,
+              "end_line": 934,
+              "score": 0.028205128205128206
+            }
+          ]
+        },
+        {
+          "id": "R17",
+          "category": "identifier",
+          "query": "BaseResponse.set_header",
+          "expected_symbols": [
+            "BaseResponse.set_header"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 11.696299989125691,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.set_header",
+              "start_line": 1714,
+              "end_line": 1717,
+              "score": 0.03278688524590164
+            },
+            {
+              "rank": 2,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestResponse.test_set_header",
+              "start_line": 691,
+              "end_line": 703,
+              "score": 0.03128054740957967
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestResponse.test_append_header",
+              "start_line": 705,
+              "end_line": 717,
+              "score": 0.030330882352941176
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_environ.py",
+              "symbol": "TestResponse.test_wsgi_header_values",
+              "start_line": 499,
+              "end_line": 507,
+              "score": 0.029030910609857977
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseResponse.add_header",
+              "start_line": 1722,
+              "end_line": 1724,
+              "score": 0.028782894736842105
+            }
+          ]
+        },
+        {
+          "id": "R18",
+          "category": "identifier",
+          "query": "Router.build",
+          "expected_symbols": [
+            "Router.build"
+          ],
+          "first_relevant_rank": 2,
+          "hit_at_1": 0,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.5,
+          "latency_ms": 9.017200005473569,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuildFilter",
+              "start_line": 126,
+              "end_line": 134,
+              "score": 0.03252247488101534
+            },
+            {
+              "rank": 2,
+              "file_path": "bottle.py",
+              "symbol": "Router.build",
+              "start_line": 417,
+              "end_line": 428,
+              "score": 0.032018442622950824
+            },
+            {
+              "rank": 3,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuildAnon",
+              "start_line": 113,
+              "end_line": 124,
+              "score": 0.031754032258064516
+            },
+            {
+              "rank": 4,
+              "file_path": "test/test_router.py",
+              "symbol": "TestRouter.testBuild",
+              "start_line": 100,
+              "end_line": 111,
+              "score": 0.031746031746031744
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "RouteBuildError",
+              "start_line": 248,
+              "end_line": 249,
+              "score": 0.030309988518943745
+            }
+          ]
+        },
+        {
+          "id": "R19",
+          "category": "implementation",
+          "query": "How does Bottle render a SimpleTemplate template?",
+          "expected_symbols": [
+            "SimpleTemplate.render"
+          ],
+          "first_relevant_rank": 1,
+          "hit_at_1": 1,
+          "hit_at_3": 1,
+          "hit_at_5": 1,
+          "reciprocal_rank": 1.0,
+          "latency_ms": 10.26169999386184,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "bottle.py",
+              "symbol": "SimpleTemplate.render",
+              "start_line": 4201,
+              "end_line": 4209,
+              "score": 0.032266458495966696
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/stpl.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.03200204813108039
+            },
+            {
+              "rank": 3,
+              "file_path": "bottle.py",
+              "symbol": "SimpleTemplate",
+              "start_line": 4136,
+              "end_line": 4136,
+              "score": 0.03177805800756621
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "template",
+              "start_line": 4399,
+              "end_line": 4423,
+              "score": 0.03055037313432836
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "BaseTemplate.render",
+              "start_line": 4054,
+              "end_line": 4061,
+              "score": 0.027745885954841176
+            }
+          ]
+        },
+        {
+          "id": "R20",
+          "category": "architecture",
+          "query": "How does Bottle start its HTTP server?",
+          "expected_symbols": [
+            "run"
+          ],
+          "first_relevant_rank": 4,
+          "hit_at_1": 0,
+          "hit_at_3": 0,
+          "hit_at_5": 1,
+          "reciprocal_rank": 0.25,
+          "latency_ms": 10.961199994198978,
+          "results": [
+            {
+              "rank": 1,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 71,
+              "end_line": 150,
+              "score": 0.03200204813108039
+            },
+            {
+              "rank": 2,
+              "file_path": "docs/tutorial.rst",
+              "symbol": null,
+              "start_line": 1,
+              "end_line": 80,
+              "score": 0.029138513513513514
+            },
+            {
+              "rank": 3,
+              "file_path": "docs/tutorial_app.rst",
+              "symbol": null,
+              "start_line": 631,
+              "end_line": 710,
+              "score": 0.028665028665028666
+            },
+            {
+              "rank": 4,
+              "file_path": "bottle.py",
+              "symbol": "run",
+              "start_line": 3893,
+              "end_line": 3929,
+              "score": 0.01639344262295082
+            },
+            {
+              "rank": 5,
+              "file_path": "bottle.py",
+              "symbol": "FapwsServer.run",
+              "start_line": 3547,
+              "end_line": 3567,
+              "score": 0.01639344262295082
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
