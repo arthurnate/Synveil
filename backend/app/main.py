@@ -5,7 +5,7 @@ from app.api.router import api_router
 
 
 app = FastAPI(
-    title="RepoLens AI",
+    title="Synveil",
     description=(
         "Autonomous Multi-Agent Code Intelligence "
         "and Auditing System"
@@ -33,6 +33,6 @@ app.include_router(
 def root():
 
     return {
-        "message": "RepoLens AI API",
+        "message": "Synveil API",
         "documentation": "/docs"
     }
